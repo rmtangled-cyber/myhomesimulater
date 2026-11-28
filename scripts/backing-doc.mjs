@@ -18,7 +18,6 @@ const BACKING = [
   // 2 階
   { id: 'pantry-shelf-n', what: 'パントリーの可動棚の棚柱（北の壁）', who: '要相談' },
   { id: 'pantry-shelf-e1', what: 'パントリーの可動棚の棚柱（東の壁）', who: '要相談' },
-  { id: 'pantry-shelf-e2', what: 'パントリーの可動棚の棚柱（東の壁）', who: '要相談' },
   { id: 'toilet2-paper', side: '西', what: 'トイレットペーパーホルダー', who: 'WH' },
   // 3 階
   { at: { fi: 2, room: '書斎（北東）', side: '南', wallAt: 4480, a0: 5520, a1: 8130, h0: 485, h1: 1810 }, what: '南の壁の貼り分けの所 全部（ふかし壁 FL+555〜1740・上下の木の板。ベース・ギターのハンガーもここに付ける）', who: '施主（ハンガー）' },
@@ -214,7 +213,8 @@ const backingHtml = plan.floors
   .join('');
 
 const builtinHtml = BUILTINS.map(
-  (b) => `<div class="bi"><div class="pics">${[b.img, b.img2].filter(Boolean).map((i) => `<img src="backing-images/${i}" alt="${esc(b.title)}" loading="lazy">`).join('')}</div><div class="bt"><h3>${esc(b.floor)}　${esc(b.title)}</h3><div class="tbl"><table><tbody>${b.rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>${b.note ? `<p class="note">${esc(b.note)}</p>` : ''}</div></div>`,
+  // 見出しを先頭に置く（印刷で h3 の前で改ページするので、見出し・スクショ・表が同じページに来る）
+  (b) => `<div class="bi"><h3>${esc(b.floor)}　${esc(b.title)}</h3><div class="pics">${[b.img, b.img2].filter(Boolean).map((i) => `<img src="backing-images/${i}" alt="${esc(b.title)}" loading="lazy">`).join('')}</div><div class="bt"><div class="tbl"><table><tbody>${b.rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</tbody></table></div>${b.note ? `<p class="note">${esc(b.note)}</p>` : ''}</div></div>`,
 ).join('');
 
 // 色はトークン（ダークモードでも読めるように）。図は白い紙のまま
@@ -228,7 +228,7 @@ h1{font-size:21px;margin:0 0 4px;text-wrap:balance}h2{font-size:17px;margin:32px
 .note{color:var(--muted);font-size:12.5px}
 .tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;margin:6px 0 12px;font-variant-numeric:tabular-nums}th,td{border:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}th{background:var(--panel)}td.n,th.n{text-align:right;white-space:nowrap}
 svg.plan{width:100%;max-width:900px;height:auto;display:block;margin:6px 0;background:#fff;border-radius:4px}
-.bi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start;border-top:1px solid var(--line);padding:14px 0}.pics{display:grid;gap:8px}.bi img{display:block;width:100%;height:auto;border-radius:6px}.bi h3{margin:0 0 6px}.bi th{width:9em;white-space:nowrap}
+.bi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:start;border-top:1px solid var(--line);padding:14px 0}.pics{display:grid;gap:8px}.bi img{display:block;width:100%;height:auto;border-radius:6px}.bi h3{margin:0;grid-column:1/-1}.bi th{width:9em;white-space:nowrap}
 .noimg{border:1px dashed var(--line);border-radius:6px;padding:40px 10px;text-align:center;color:var(--muted);font-size:12.5px}
 @media (max-width:700px){.bi{grid-template-columns:1fr}}
 @media print{body{margin:10mm}h3{break-before:page}}`;

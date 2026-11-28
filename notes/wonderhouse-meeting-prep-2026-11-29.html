@@ -1,0 +1,168 @@
+<title>11月29日 打ち合わせメモ</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+/* 打ち合わせの席でスマホを縦に持って上から順に読む、1 列のチェックリスト */
+:root{
+  --bg:#f6f6f4; --card:#ffffff; --fg:#1d1f21; --muted:#5d6266; --line:#dcdcd7;
+  --accent:#2f5d62; --decide:#9a5b13; --decide-bg:#fbf1e3; --ng:#a23b2e; --ng-bg:#f8e7e4; --ok:#3b6e3b;
+  --font:"BIZ UDPGothic","Yu Gothic","Hiragino Sans",Meiryo,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17191a; --card:#202325; --fg:#e8e8e5; --muted:#a3a8ab; --line:#373b3e;
+  --accent:#7fb3b8; --decide:#e0a55c; --decide-bg:#33281a; --ng:#e58a7c; --ng-bg:#3a2320; --ok:#8cc08c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17191a; --card:#202325; --fg:#e8e8e5; --muted:#a3a8ab; --line:#373b3e;
+  --accent:#7fb3b8; --decide:#e0a55c; --decide-bg:#33281a; --ng:#e58a7c; --ng-bg:#3a2320; --ok:#8cc08c; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);line-height:1.75;font-size:15px}
+.wrap{max-width:760px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header{display:grid;gap:6px;margin-bottom:24px}
+.eyebrow{font-size:12px;letter-spacing:.08em;color:var(--accent);font-weight:700}
+h1{font-size:26px;line-height:1.35;margin:0;text-wrap:balance}
+.meta{color:var(--muted);font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;margin-top:6px}
+section{margin-top:30px}
+h2{font-size:19px;margin:0 0 4px;text-wrap:balance}
+.lead{color:var(--muted);font-size:13px;margin:0 0 12px}
+ol.items{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px;min-width:0}
+.item .top{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px}
+.no{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.item strong{font-size:16px}
+.tag{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.t-decide{color:var(--decide);background:var(--decide-bg)}
+.t-ng{color:var(--ng);background:var(--ng-bg)}
+.t-ask{color:var(--accent);border:1px solid var(--accent)}
+.ans{font-size:14px;color:var(--muted);margin:0}
+.ans b{color:var(--fg);font-weight:700}
+.todo{margin:0;font-size:14px}
+.todo::before{content:"→ ";color:var(--accent);font-weight:700}
+.money{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tablebox{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+th,td{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:700}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.total{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 12px}
+.total .big{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+ul.plain{margin:0;padding-left:1.2em;display:grid;gap:4px;font-size:14px}
+footer{margin-top:36px;color:var(--muted);font-size:12px}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">ワンダーハウス 打ち合わせ</div>
+  <h1>11月29日 打ち合わせメモ</h1>
+  <div class="meta"><span>確認リスト（11月6日版・38項目）への回答と、オプション金額表（11月21日）から作成</span><span>寸法は mm・FL は床からの高さ</span></div>
+  <div class="legend"><span class="tag t-decide">決める</span><span class="tag t-ng">できない・変更</span><span class="tag t-ask">聞く</span></div>
+</header>
+
+<section>
+  <h2>1. 当日に決めること</h2>
+  <p class="lead">回答で選択肢や金額が出た所。その場で答えられるように。</p>
+  <ol class="items">
+    <li class="item"><div class="top"><span class="no">No.5</span><strong>アイランドの天板の裏の間接照明</strong><span class="tag t-ng">できない</span></div>
+      <p class="ans"><b>回答：</b>トクラスは天板の下に支えが入るので不可（パナソニックのキッチンなら配線経路は取れる）。</p>
+      <p class="todo">キッチンはトクラスのままにして、この間接照明はやめるか。やめるならスイッチは「下がり天井の上の間接照明」だけになる。</p></li>
+    <li class="item"><div class="top"><span class="no">No.7</span><strong>LAN 配管（カテゴリ 6A）7 本</strong><span class="tag t-decide">決める</span></div>
+      <p class="ans"><b>回答：</b>1 本 <span class="money">50,000 円</span>（ケーブルと配管・CD16）。7 本で <span class="money">350,000 円</span>。予備線は入れられる。行先表示は可、性能試験は不可。光コンセントは回線業者と直接やりとり（WH は光の引込口だけ）。防火処理は確認中。</p>
+      <p class="todo">7 本のままにするか、減らすか（例：PoE カメラ 2 本・テレビ 1 本を Wi‑Fi にする、など）。予備線を入れるなら追加の金額。</p></li>
+    <li class="item"><div class="top"><span class="no">No.9</span><strong>キッチン背面のコンセント 2 か所</strong><span class="tag t-decide">決める</span></div>
+      <p class="ans"><b>回答：</b>横向きも可能。おすすめはパナソニックの S プレート（1 か所 <span class="money">4,000 円</span>）。</p>
+      <p class="todo">横向きにするか、S プレート（2 か所で 8,000 円）にするか。</p></li>
+    <li class="item"><div class="top"><span class="no">No.13</span><strong>スイッチ・コンセントの色</strong><span class="tag t-decide">決める</span></div>
+      <p class="ans"><b>回答：</b>標準のコスモワイドはホワイトかベージュだけ。おすすめはアドバンスシリーズで、スイッチ 1 つごとに <span class="money">3,000 円</span>。</p>
+      <p class="todo">アドバンスにするか。する場合、全部か、見える所だけか（スイッチの数で金額が変わる）。</p></li>
+    <li class="item"><div class="top"><span class="no">No.24</span><strong>火災警報器</strong><span class="tag t-decide">決める</span></div>
+      <p class="ans"><b>回答：</b>各部屋の壁付け。能美防災 FSKJ225-B-N。ブラックはオプションで 1 つ <span class="money">5,500 円</span>。</p>
+      <p class="todo">ブラックにするか。する場合、全部か、黒い天井・黒い壁の所だけか。全部でいくつ付くか聞く。</p></li>
+    <li class="item"><div class="top"><span class="no">No.34</span><strong>シューズクロークの南の棚</strong><span class="tag t-decide">決める</span></div>
+      <p class="ans"><b>回答：</b>ウッドワンでオフブラック（枕棚と同じ色）が出たので、ウッドワンの商品はどうか。耐荷重は打ち合わせで。</p>
+      <p class="todo">ウッドワンにするか。棚の耐荷重と、棚下のパイプ（傘・フロアモップ用）が付けられるかを聞く。</p></li>
+    <li class="item"><div class="top"><span class="no">No.23</span><strong>水道メーターの蓋</strong><span class="tag t-decide">決める</span></div>
+      <p class="ans"><b>回答：</b>一般的な青いメーターボックス。今は東の隣地から 3600〜3700 の所。そこから左右 1m 動かせる。</p>
+      <p class="todo">今の位置でいいか、左右どちらかへずらすか（車の出入りや見た目）。</p></li>
+    <li class="item"><div class="top"><span class="no">No.31</span><strong>トイレのドア（RGX・RGV）</strong><span class="tag t-decide">決める</span></div>
+      <p class="ans"><b>回答：</b>ガラスはアクリル系パネルで、くもりのような見た目。RGV は引き込みにできる。3 階の開き戸は次の打ち合わせで説明あり。</p>
+      <p class="todo">RGV を引き込みにするか。3 階の開き戸の話を聞いて決める。</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>2. 当日に聞くこと</h2>
+  <p class="lead">回答が「打ち合わせで」「確認中」だった所と、回答がなかった所。</p>
+  <ol class="items">
+    <li class="item"><div class="top"><span class="no">No.1</span><strong>玄関のセンサー付きダウンライトの移動先</strong><span class="tag t-ask">聞く</span></div>
+      <p class="ans"><b>回答：</b>ほかの照明との連動は可能。移動先は 29 日に提案。</p></li>
+    <li class="item"><div class="top"><span class="no">No.8</span><strong>2 階の床コンセント 2 か所の位置</strong><span class="tag t-ask">聞く</span></div>
+      <p class="ans"><b>回答：</b>構造の確認のため、打ち合わせで詳しい位置を聞く。</p>
+      <p class="todo">位置を伝える（ダイニングテーブルの下のシンク寄りと、リビングのテレビの正面・ソファの前）。金額表は DU1100DK の場合になっているが、3D はパナソニック DUM7001MH（グレーメタリック・アース付き）。どちらになるか確認。</p></li>
+    <li class="item"><div class="top"><span class="no">No.18</span><strong>シューズクロークのエアコン</strong><span class="tag t-ask">聞く</span></div>
+      <p class="ans"><b>回答：</b>耐力壁を確認中。</p></li>
+    <li class="item"><div class="top"><span class="no">No.19</span><strong>パントリーの天井の高さ 約 2000</strong><span class="tag t-ng">変更</span></div>
+      <p class="ans"><b>回答：</b>エアコンの位置は可能。ただ天井の高さが約 2000 になる。</p>
+      <p class="todo">なぜ 2000 になるのか（ダクトなど）を聞く。3D ではエアコンの上の端が FL+2345 なので、このままでは入らない。分電盤（上の端 FL+1975）・リモコン類（FL+1340 前後）・北の棚と、エアコンの高さがぶつからないか一緒に確認。</p></li>
+    <li class="item"><div class="top"><span class="no">No.35</span><strong>3 階 北側の天井 約 FL+1850 はどこのことか</strong><span class="tag t-ask">聞く</span></div>
+      <p class="ans"><b>回答：</b>3 階の天井の高さは約 FL+1850。</p>
+      <p class="todo">トイレの北半分と北東の書斎の北の 455、それぞれ何 mm か。1850 は「ここまでなら上げられる」上限か。書斎は壁クロスの柄（目地 625）にそろえるため、あえて 1775 に下げたい（3D は 1775 のまま）。トイレの北半分は 3D では 2100。</p></li>
+    <li class="item"><div class="top"><span class="no">No.20・21</span><strong>ダクト計画と給気口・排気口の位置</strong><span class="tag t-ask">聞く</span></div>
+      <p class="ans"><b>回答：</b>打ち合わせで担当の方から説明。構造と一緒に確認。トイレの 49 はトイレの左右どちらかに付くイメージで、画像より少し手前。移動は可能。</p></li>
+    <li class="item"><div class="top"><span class="no">No.28</span><strong>洗濯機の排水口の位置</strong><span class="tag t-ask">聞く</span></div>
+      <p class="ans"><b>回答：</b>今の位置は大引（床下の太い梁）が来るので不可。大引の向きを変えられれば今の位置で可能。排水はミヤコ MB44JW‑vp 同等品、給水はリクシル LF‑WJ50KQA 同等品。</p>
+      <p class="todo">大引の向きを変えられるか。だめなら排水口をどこまで動かせば入るか（造作棚と SwitchBot S10 の置き方に関わる）。</p></li>
+    <li class="item"><div class="top"><span class="no">No.33</span><strong>1 階・2 階 WIC のハンガーパイプを壁から壁まで</strong><span class="tag t-ask">回答なし</span></div>
+      <p class="todo">回答がなかったので、もう一度聞く。あわせて、枕棚だけでなくハンガーパイプもブラックになるか（金額表は「1,2F 枕棚 ブラック変更」だけ）。</p></li>
+    <li class="item"><div class="top"><span class="no">No.17</span><strong>エアコンの取り付けの段取り</strong><span class="tag t-ask">聞く</span></div>
+      <p class="ans"><b>回答：</b>WH はスリーブ穴（壁の穴）だけ。室外機までの配管は施主の手配。搬入と取り付けの日は工程表が更新されたら連絡。</p>
+      <p class="todo">取り付け業者を早めに探す。配管を壁の中に隠したい所（No.16）は、穴の位置と配管の通し方をここで決める。</p></li>
+    <li class="item"><div class="top"><span class="no">新</span><strong>2 階 LDK の照明のコンセント外出し（SwitchBot）</strong><span class="tag t-ask">聞く</span></div>
+      <p class="todo">11月6日版のあとに足した項目（最新の確認リストの No.6）。キッチン壁際のダウンライト・ダイニングの間接照明・ライティングレール 2 本を、パントリーのコンセントへ外出しできるか、やり方を聞く。</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>3. 金額表で確かめること</h2>
+  <p class="total"><span class="big">9,743,000 円</span><span class="ans">税込（うち消費税 885,727 円）・11月21日の見積</span></p>
+  <div class="tablebox"><table>
+    <thead><tr><th>項目</th><th>金額表</th><th>確かめたいこと</th></tr></thead>
+    <tbody>
+      <tr><td>下地</td><td class="num">4 式 × 3,000</td><td>「壁の下地と造作」の資料では 16 か所。4 か所はどこのことか、残りは入っているか。</td></tr>
+      <tr><td>クロス追加</td><td class="num">26 式 × 3,000</td><td>26 は何の数か（品番の数か、貼り分けの面の数か）。クロス貼り分け表と合っているか。</td></tr>
+      <tr><td>照明</td><td class="num">0</td><td>まだ金額が入っていない。車庫の折り上げ天井と間接照明・表札灯・EE スイッチ、寝室のフットライト、かってにスイッチなどはいつ金額が出るか。</td></tr>
+      <tr><td>床コンセント</td><td class="num">2 × 7,000</td><td>DU1100DK の場合の金額。DUM7001MH にすると変わるか。</td></tr>
+      <tr><td>kacu L型</td><td class="num">25,000</td><td>何のことか確認（どこに付く物か）。</td></tr>
+      <tr><td>3F 室内ドア 枠ブラック</td><td class="num">3 × 2,000</td><td>3 階のドアは 4 枚（トイレ・南西の書斎・北東の書斎・子供部屋）で、北東の書斎は枠なしのフルハイトドア。残りの 3 枚の枠のことで合っているか。</td></tr>
+      <tr><td>1,2F 枕棚 ブラック</td><td class="num">20,000</td><td>ハンガーパイプのブラックも入っているか。シューズクロークも入っているか。</td></tr>
+      <tr><td>LAN 配管</td><td class="num">7 × 50,000</td><td>上の No.7。本数を減らすか。</td></tr>
+    </tbody>
+  </table></div>
+  <p class="lead" style="margin-top:12px">金額表にまだ載っていない物（標準の範囲か、あとで追加になるかを聞く）</p>
+  <ul class="plain">
+    <li>分電盤とリモコン類のパントリーへの移動・光の空配管と光コンセント</li>
+    <li>寝室の枕元のスイッチ（3 路）とフットライト・階段のかってにスイッチ</li>
+    <li>車庫の折り上げ天井と間接照明・表札灯（LGWJ50127K LE1）・EE スイッチ</li>
+    <li>洗面台の壁排水（PS）・洗面脱衣室の壁内収納のコンセント・スマートドア用コンセント</li>
+    <li>トイレのドア RGX・RGV と表示錠・散水栓ボックス・3 階 トイレ前の Wi‑Fi ニッチ</li>
+    <li>シューズクロークのエアコン（耐力壁の確認待ち）・2 階 パントリーのエアコンの位置</li>
+    <li>回答で金額が出た物：S プレート・アドバンスシリーズ・火災警報器のブラック</li>
+  </ul>
+</section>
+
+<section>
+  <h2>4. 回答で分かったこと（3D と資料に反映する）</h2>
+  <ul class="plain">
+    <li>パントリーの天井は 約 2000（No.19）。3D の天井を 2000 にして、エアコンを下端 FL+1655 まで下げた（上に 50 空け）。入口の開口の高さも 2000 にした。</li>
+    <li>洗面脱衣室のカウンターの奥行は 600、ふかし壁の奥行は 130（No.26）。3D をこれに合わせた（ミラー・水栓・ボウルも 30 前へ）。</li>
+    <li>IH と食洗機の機種名を 3D に入れた。</li>
+    <li>洗面台の壁排水は PS を作って可能。壁の厚みは 約 200（No.27）。</li>
+    <li>アイランドの天板の裏の間接照明は不可（No.5）。決まったら 3D から外す。</li>
+    <li>1 階から階段の裏は見える（No.37）。2 階の階段 1 段目の上の天井は、できる限り斜めに上げる（No.36）。</li>
+    <li>シューズクロークのミラー引き戸の戸袋は、今の大きさが最小（No.30）。</li>
+    <li>キッチンの仕様書（11月16日）：IH は日立 5HTN8AKTFK（W600・3 口）、食洗機はリンナイ 5RKWD401AMB（深型・扉面材タイプ・ブラック）、水栓は KOHLER Simplice ブラック。扉 Z シリーズ グレーストーン・取手 ライン ブラック・天板 テノール アイアンブラック・H2 シンク グレーは 3D と同じ。</li>
+  </ul>
+</section>
+
+<footer>ワンダーハウスの回答（確認リスト 11月6日版）とオプション金額表（11月21日）、トクラスの仕様書（11月16日）から作成。</footer>
+</div>
