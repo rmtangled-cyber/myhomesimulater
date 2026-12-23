@@ -127,6 +127,8 @@ export interface Furniture {
   modules?: number[];
   /** kitchen-cabinet: 引出しではなく開き戸（1 モジュール 1 枚。左半分は左吊り、右半分は右吊り） */
   hinged?: boolean;
+  /** kitchen-cabinet の開き戸: モジュールごとの吊元（modules と同じ並びの 1 文字ずつ。l = 左吊り、r = 右吊り、ほかの文字は自動）。例 "-lrlr-" で両開き 2 組 */
+  hingeSides?: string;
   /** monitor-arm・mic-arm: ディスプレイ・マイクを左右へずらす量（mm。正面から見て右が +） */
   armX?: number;
   /** 吊り引き戸: 裏の面（背面）にもミラーシート（全身鏡くらい）を貼る */
@@ -177,6 +179,8 @@ export interface Furniture {
   /** LAN の口がルーターのどのポートにつながるか（1〜）と、その用途（電気図・接続図に書く） */
   lanPort?: number;
   lanLabel?: string;
+  /** cable: 線が通る点（平面図の x, y と床からの高さ。mm）。角は丸めてつなぐ */
+  path?: [number, number, number][];
   /** vanity-top: シンクの穴 [幅, 奥行き, 天板の真ん中から手前への距離] */
   sink?: [number, number, number];
   /** box: 正面の板を上の辺を軸にして跳ね上げて開く（クリックで開け閉め） */

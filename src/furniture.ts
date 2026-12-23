@@ -28,7 +28,7 @@ export const LOOSE_FURNITURE_TYPES = new Set([
   'hat-box', 'cap-case', 'magnet-dispenser', 'racket-bag', 'baseball-glove', 'suitcase',
   'mop', 'hand-ironing-board', 'towel-hook', 'wire-basket', 'towel-stack', 'cosmetic-tub', 'pump-bottle', 'trash-bin', 'solar-ground-light', 'exhaust-cover',
   'camera', 'e-bike', 'umbrella', 'cardboard-bundle', 'drawstring-bag', 'holdin-paper-holder', 'star-pendant', 'roll-screen', 'vertical-blind',
-  'washer-hose', 'step-stool', 'color-box', 'outdoor-unit-shade', 'pet-fence',
+  'washer-hose', 'step-stool', 'color-box', 'outdoor-unit-shade', 'pet-fence', 'cable', 'onu',
 ]);
 
 /**
@@ -38,7 +38,7 @@ export const SMALL_ITEM_TYPES = new Set([
   'hanging-clothes', 'shoe-row', 'hat', 'bag', 'perfume-tray', 'golf-bag', 'hat-box', 'cap-case', 'racket-bag', 'baseball-glove', 'suitcase',
   'magnet-dispenser', 'towel-stack', 'cosmetic-tub', 'pump-bottle', 'wire-basket', 'towel-hook', 'mop', 'hand-ironing-board', 'trash-bin',
   'exhaust-cover', 'solar-ground-light', 'xmas-tree', 'shower-hook', 'cardboard-bundle', 'drawstring-bag', 'umbrella', 'under-shelf-pipe', 'toilet-remote',
-  'washer-hose', 'step-stool', 'washer-faucet', 'floor-drain', 'pet-fence', 'wifi-ap', 'network-hub', 'smart-speaker', 'indoor-camera',
+  'washer-hose', 'cable', 'step-stool', 'washer-faucet', 'floor-drain', 'pet-fence', 'wifi-ap', 'network-hub', 'smart-speaker', 'indoor-camera',
 ]);
 
 /** クリックで自分の照明をつけ消しする家具（時間帯や回路に関係なく、クリックしたときだけつく） */
@@ -792,18 +792,20 @@ export const FURNITURE_TYPES: FurnitureType[] = [
       const z = d / 2 - ft / 2;
       const split = h - 250;
       let x = -w / 2;
-      for (const m of list) {
+      for (const [mi, m] of list.entries()) {
         const mw = Math.abs(m) * k;
         const xc = x + mw / 2;
         x += mw;
         if (mw < 60) {
-          out.push(box(mw - g, h - plinth - g, ft, xc, plinth + g / 2, z, mat));
+          // 開き戸の箱の両端は床までの側板（横から見える面も扉と同じ面材）
+          out.push(hinged ? box(mw, h, d, xc, 0, 0, mat) : box(mw - g, h - plinth - g, ft, xc, plinth + g / 2, z, mat));
           continue;
         }
         if (hinged) {
-          // 開き戸（中に棚板 1 枚）。吊元は外側の縁、取手は上端のライン取手
+          // 開き戸（中に棚板 1 枚）。吊元は hingeSides の指定か外側の縁、取手は上端のライン取手
           out.push(box(mw - 40, 18, d - ft - 30, xc, plinth + (h - plinth) / 2, -ft / 2, carcass));
-          const left = xc < 0;
+          const side = f.hingeSides?.[mi];
+          const left = side === 'l' ? true : side === 'r' ? false : xc < 0;
           const hx = left ? xc - mw / 2 + g / 2 : xc + mw / 2 - g / 2;
           const leaf = new THREE.Group();
           leaf.position.set(hx, 0, z);
@@ -1669,10 +1671,10 @@ export const FURNITURE_TYPES: FurnitureType[] = [
   {
     type: 'trash-niche-storage',
     label: '壁面収納（壁埋め込み・ゴミ箱のニッチ付き）',
-    hint: '正面を壁の仕上げ面にそろえて、壁の中に埋め込む。上は黒い扉付きの収納（棚板 3 枚、一番下の段の真ん中に逆さのティッシュ）、カウンターの高さ（850）に四角い投入口の棚、その下は薄型のゴミ箱を置くニッチ（奥と両側は TH34190）',
+    hint: '正面を壁の仕上げ面にそろえて、壁の中に埋め込む。上は黒い扉付きの収納（棚板 3 枚、一番下の段の真ん中に逆さのティッシュ）、カウンターの高さ（800）に四角い投入口の棚、その下は薄型のゴミ箱を置くニッチ（奥と両側は TH34190）',
     defaults: { w: 550, d: 160, h: 2050, color: '#1f1f20' },
     build: ({ w, d, h, doorAngles }, mat) => {
-      const counter = 850;
+      const counter = 800; // 洗面台のカウンターの上の面（AICA・2026-12-22 に 850 → 800）
       const cab = 1080;
       const lining = getMaterial('cross-th34190');
       const lined = (bw: number, bh: number, bd: number, x: number, y: number, z: number) => {
@@ -1763,10 +1765,21 @@ export const FURNITURE_TYPES: FurnitureType[] = [
     label: 'アイアンバー（L字・タオル干し）',
     hint: '横の棒の長さが w、天井までの吊り下げが h。左端は壁に付き、右端を天井から吊る',
     defaults: { w: 600, d: 16, h: 450, color: '#1c1c1d' },
-    build: ({ w, d, h }) => {
+    build: ({ w, d, h, variant }) => {
       const bar = new THREE.Mesh(new THREE.CylinderGeometry(d / 2, d / 2, w, 12), black);
       bar.rotation.z = Math.PI / 2;
       bar.position.y = 0;
+      // variant 'u': U 型（両端を天井から吊る室内物干し）
+      if (variant === 'u') {
+        const out: THREE.Object3D[] = [bar];
+        for (const sx of [-1, 1]) {
+          const drop = new THREE.Mesh(new THREE.CylinderGeometry(d / 2, d / 2, h, 12), black);
+          drop.position.set((sx * w) / 2, h / 2, 0);
+          out.push(drop, box(60, 6, 60, (sx * w) / 2, h - 6, 0, black));
+        }
+        for (const m of out) m.castShadow = true;
+        return out;
+      }
       const drop = new THREE.Mesh(new THREE.CylinderGeometry(d / 2, d / 2, h, 12), black);
       drop.position.set(w / 2, h / 2, 0);
       for (const m of [bar, drop]) m.castShadow = true;
@@ -2585,13 +2598,18 @@ export const FURNITURE_TYPES: FurnitureType[] = [
   {
     type: 'lan-outlet',
     label: 'LAN 端子（壁・モジュラージャック）',
-    hint: '壁付け。count が口の数（2 口ずつ縦に並べ、4 口なら 2 連のプレート）。ルーターの近くに置く物は、ルーターから短い LAN ケーブルでつなぎ、壁内の LAN ケーブルで各部屋へ',
+    hint: '壁付け。count が口の数（2 口ずつ縦に並べ、4 口なら 2 連のプレート。幅 80 以下は 1 連で縦 1 列・3 口まで）。ルーターの近くに置く物は、ルーターから短い LAN ケーブルでつなぎ、壁内の LAN ケーブルで各部屋へ',
     defaults: { w: 140, d: 8, h: 120, color: '#f7f7f5' },
     build: ({ w, d, h, count }, mat) => {
       const jack = new THREE.MeshStandardMaterial({ color: '#3a3a3a', roughness: 0.6 });
       const n = Math.max(1, count ?? 4);
       const cols = Math.ceil(n / 2);
       const out: THREE.Object3D[] = [box(w, h, d, 0, 0, 0, mat)];
+      // 1 連のプレートは縦 1 列（3 口まで）
+      if (w <= 80) {
+        for (let i = 0; i < n; i++) out.push(box(16, 14, 2, 0, h / 2 - 7 + ((n - 1) / 2 - i) * 28, d / 2 + 1, jack));
+        return out;
+      }
       for (let i = 0; i < n; i++) {
         const cx = (Math.floor(i / 2) - (cols - 1) / 2) * (w / cols);
         out.push(box(16, 14, 2, cx, h / 2 + (i % 2 === 0 ? 14 : -28), d / 2 + 1, jack));
@@ -3971,6 +3989,32 @@ export const FURNITURE_TYPES: FurnitureType[] = [
       const tube = new THREE.Mesh(new THREE.CylinderGeometry(w / 2, w / 2, h, 8), mat);
       tube.position.y = h / 2;
       return [tube];
+    },
+  },
+  {
+    type: 'cable',
+    label: 'ケーブル（LAN・光コード・電源コード）',
+    hint: '線の太さは幅（w）。通る点は間取りファイルの path（平面図の x, y と床からの高さ）に書く。両端に差し込みの部分が付く',
+    defaults: { w: 6, d: 6, h: 6, color: '#2f7fc1' },
+    build: ({ x, y, z, w, path }, mat) => {
+      if (!path || path.length < 2) return [];
+      const pts = path.map(([px, py, pz]) => new THREE.Vector3(px - x, pz - (z ?? 0), py - y));
+      // 角を半径 25 まで丸めながら、まっすぐな線でつなぐ
+      const curve = new THREE.CurvePath<THREE.Vector3>();
+      let from = pts[0];
+      for (let i = 1; i < pts.length - 1; i++) {
+        const p = pts[i];
+        const r = Math.min(25, p.distanceTo(pts[i - 1]) / 2.2, p.distanceTo(pts[i + 1]) / 2.2);
+        const a = p.clone().add(pts[i - 1].clone().sub(p).setLength(r));
+        const b = p.clone().add(pts[i + 1].clone().sub(p).setLength(r));
+        curve.add(new THREE.LineCurve3(from, a));
+        curve.add(new THREE.QuadraticBezierCurve3(a, p, b));
+        from = b;
+      }
+      curve.add(new THREE.LineCurve3(from, pts[pts.length - 1]));
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, pts.length * 12, w / 2, 6), mat);
+      const plug = (at: THREE.Vector3) => box(12, 10, 16, at.x, at.y - 5, at.z, mat);
+      return [tube, plug(pts[0]), plug(pts[pts.length - 1])];
     },
   },
   {

@@ -7,7 +7,7 @@ export const CROSS_SPLITS: { img: string; floor: string; title: string; text: st
   { img: 'cx-05-powder.jpg', floor: '1 階', title: '洗面室（ミニ洗面台）', text: '北・西の壁と天井は SP2540、東（階段側）の壁は HF3122。西の壁の上の折り上げ天井（幅 200）の中も SP2540。' },
   { img: 'cx-06-kitchen.jpg', floor: '2 階', title: 'キッチン背面', text: 'LDK の東の壁のうち、下がり天井の範囲（y 2569〜6211、長さ 3,642）はクロスではなく AICA セラール FJGA901ZD（935×2455・3mm、推奨目地 DGR）。それ以外の LDK の壁と天井は SP2540。下がり天井の板は TH34705。パントリーの壁は SP2565。' },
   { img: 'cx-07-ldk-toilet.jpg', floor: '2 階', title: 'LDK のトイレのドアまわり', text: 'LDK の西の壁（トイレ側）は HF3122（階段の壁の続き）。ただしトイレのドアの左（南・y 4230〜4385）は SP2540。ドアの右（北・y 3350〜3510）は HF3122。' },
-  { img: 'cx-08-bedroom.jpg', floor: '2 階', title: '寝室', text: '頭側（西）の壁は FE78140、ほかの 3 面は SP2541。天井は SP2540。' },
+  { img: 'cx-08-bedroom.jpg', floor: '2 階', title: '寝室', text: '頭側（西）の壁と、その下の腰壁（ふかし壁）は FE78140、ほかの 3 面は SP2541。天井は SP2540。' },
   { img: 'cx-09-toilet2.jpg', floor: '2 階', title: 'トイレ', text: '西の壁と、便器の後ろ（北）のふかし壁の前面は TH34191。北・東・南の壁は TH34082。天井は SP2540。' },
   { img: 'cx-10-stairs.jpg', floor: '2 階', title: '階段（1 段目の上の斜めの天井）', text: '階段の壁と、1 段目の上の斜めの天井（西の壁の FL+2400 から 3 階の床の下の高さ FL+3020 まで）は HF3122。LDK の天井は SP2540 で、境は LDK 側の線にそろえる。' },
   { img: 'cx-11-study-s.jpg', floor: '3 階', title: '北東の書斎の南の壁（上下の貼り分け）', text: '上から 590（天井〜FL+1810）TH34672、70（FL+1740〜1810）木の板 TH34706、1,185（FL+555〜1740）ふかし壁 10mm に TH34790、70（FL+485〜555）木の板 TH34706、485（床〜FL+485）TH34672。木の板は奥行 30・部屋の幅いっぱい。' },

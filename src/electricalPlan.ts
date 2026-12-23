@@ -233,7 +233,7 @@ function spot(f: Furniture): Point {
 const hasLan = (f: Furniture) => (f.type === 'outlet' || f.type === 'camera') && (!!f.lan || /LAN/.test(f.name));
 const PORT_NO = '①②③④⑤⑥⑦⑧';
 /** 壁の LAN 端子の口の範囲（①〜⑦ など） */
-const portRange = (n: number) => `①〜${PORT_NO[n - 1] ?? n}`;
+const portRange = (n: number, start = 1) => `${PORT_NO[start - 1] ?? start}〜${PORT_NO[start + n - 2] ?? start + n - 1}`;
 
 /** 3 路スイッチ（2 か所以上から操作する回路のスイッチ） */
 function threeWay(plan: Plan): Set<string> {
@@ -288,7 +288,7 @@ function lanRoute(plan: Plan, floorIndex: number): string[] {
   let router: { f: Furniture; floor: number } | null = null;
   // 配線の元: ルーターの近くの壁の LAN 端子（なければルーター）
   plan.floors.forEach((fl, i) => fl.furniture.forEach((f) => f.type === 'wifi-router' && !router && (router = { f, floor: i })));
-  plan.floors.forEach((fl, i) => fl.furniture.forEach((f) => f.type === 'lan-outlet' && (router = { f, floor: i })));
+  plan.floors.forEach((fl, i) => fl.furniture.forEach((f) => f.type === 'lan-outlet' && router?.f.type !== 'lan-outlet' && (router = { f, floor: i })));
   if (!router) return out;
   const r = router as { f: Furniture; floor: number };
   const lans = plan.floors[floorIndex].furniture.filter(hasLan);
@@ -347,7 +347,7 @@ function equipmentCallout(plan: Plan, floorIndex: number): string[] {
       f.type === 'wifi-router' ? 'ホームゲートウェイ（ルーター）' :
       f.type === 'network-hub' ? (/PoE/.test(f.name) ? 'PoE スイッチングハブ（テレビ・カメラ 2 台）' : '10G スイッチングハブ') :
       f.type === 'remote-panel' ? f.name.replace(/（.*$/, '') :
-      `LAN 端子 ${f.count ?? 5} 口（${portRange(f.count ?? 5)} へ Cat6A）`;
+      `LAN 端子 ${f.count ?? 5} 口（${portRange(f.count ?? 5, f.lanPort)} へ Cat6A）`;
     const sym =
       f.type === 'breaker-panel' ? rect(sx - 2.5, y - 1.2, 5, 2.4, 'url(#hatch3)', '#222', 0.25) :
       f.type === 'fiber-outlet' ? rect(sx - 2.2, y - 1.3, 4.4, 2.6, '#fff', BLUE, 0.3) + text(sx, y, '光', 1.4, BLUE) :
@@ -461,7 +461,7 @@ function symbols(plan: Plan, floorIndex: number): string[] {
     } else if (PANELS.has(f.type)) {
       if (f.type === 'lan-outlet') {
         out.push(rect(x - 3.6, y - 1.6, 7.2, 3.2, '#fff', BLUE, 0.3), text(x, y, `LAN×${f.count ?? 4}`, 1.6, BLUE));
-        out.push(text(x + fx * 3.6, y + fy * 3.6, `LAN 端子${portRange(f.count ?? 4)}`, 1.7, BLUE));
+        out.push(text(x + fx * 3.6, y + fy * 3.6, `LAN 端子${portRange(f.count ?? 4, f.lanPort)}`, 1.7, BLUE));
         continue;
       }
       if (f.type === 'onu' || f.type === 'fiber-outlet') {
