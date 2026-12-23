@@ -9636,6 +9636,10 @@
     ],
     "merges": [
       [
+        "1|2f-bedroom|w3||cross-fe78140",
+        "1|f|bed-headboard"
+      ],
+      [
         "0|1f-hall-north|w1||cross-sp2540",
         "0|1f-stairs|w1||cross-sp2540",
         "0|1f-hall|w1||cross-sp2540",
